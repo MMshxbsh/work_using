@@ -129,7 +129,6 @@ public class ReceiveGroupMessagesService {
                 if (parts.length >= 7) {
                     entity.setDescription(parts[6]);
                 }
-                entity.setAddTime(LocalDateTime.now(ZoneId.of("Asia/Shanghai")));
 
                 recordList.add(entity);
             }
