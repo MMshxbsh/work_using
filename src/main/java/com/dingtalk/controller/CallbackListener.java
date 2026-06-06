@@ -29,10 +29,10 @@ public class CallbackListener implements OpenDingTalkCallbackListener<JSONObject
     @Override
     public JSONObject execute(JSONObject request) {
         MessageData data = extractMessageData(request);
-        if (data != null && validateMessage(data)) {
-            String process_result = receiveGroupMessagesService.process_message(data.conversationTitle, data.senderNick, data.createTime, data.content);
-            sendGroupMessagesService.send(data.sessionWebHook, data.senderStaffId, process_result);
-        }
+//        if (data != null && validateMessage(data)) {
+//            String process_result = receiveGroupMessagesService.process_message(data.conversationTitle, data.senderNick, data.createTime, data.content);
+//            sendGroupMessagesService.send(data.sessionWebHook, data.senderStaffId, process_result);
+//        }
         return new JSONObject();
     }
 
@@ -54,6 +54,7 @@ public class CallbackListener implements OpenDingTalkCallbackListener<JSONObject
             JSONObject text = request.getJSONObject("text");
             String content = text.getString("content").trim();
 
+            log.info(content);
             return new MessageData(sessionHook, conversationType, msgtype, conversationTitle, createTime, senderStaffId, senderNick, content);
         } catch (Exception e) {
             log.error("从request中解析数据时发生错误，错误原因为：", e);

@@ -36,6 +36,7 @@ public class ReceiveGroupMessagesService {
     private final HuanKuanBaoSongMapper huanKuanBaoSongMapper;
     private final TransactionTemplate transactionTemplate;
 
+    @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")   //通常只是 IntelliJ IDEA 的静态检查过于严格导致的误报，可以通过在字段上添加
     public ReceiveGroupMessagesService(HuanKuanBaoSongMapper huanKuanBaoSongMapper, TransactionTemplate transactionTemplate) {
         this.huanKuanBaoSongMapper = huanKuanBaoSongMapper;
         this.transactionTemplate = transactionTemplate;
