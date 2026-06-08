@@ -29,10 +29,10 @@ public class CallbackListener implements OpenDingTalkCallbackListener<JSONObject
     @Override
     public JSONObject execute(JSONObject request) {
         MessageData data = extractMessageData(request);
-//        if (data != null && validateMessage(data)) {
-//            String process_result = receiveGroupMessagesService.process_message(data.conversationTitle, data.senderNick, data.createTime, data.content);
-//            sendGroupMessagesService.send(data.sessionWebHook, data.senderStaffId, process_result);
-//        }
+        if (data != null && validateMessage(data)) {
+            String process_result = receiveGroupMessagesService.process_message(data.conversationTitle, data.senderNick, data.createTime, data.content);
+            sendGroupMessagesService.send(data.sessionWebHook, data.senderStaffId, process_result);
+        }
         return new JSONObject();
     }
 
@@ -46,7 +46,7 @@ public class CallbackListener implements OpenDingTalkCallbackListener<JSONObject
             String createAt = request.getString("createAt");
             String createTime = LocalDateTime
                     .ofInstant(Instant.ofEpochMilli(Long.parseLong(createAt)), ZoneId.of("Asia/Shanghai"))
-                    .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS"));
+                    .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 
             String senderStaffId = request.getString("senderStaffId");
             String senderNick = request.getString("senderNick");
@@ -75,6 +75,7 @@ public class CallbackListener implements OpenDingTalkCallbackListener<JSONObject
                 log.error(msg);
                 return false;
             }
+
             String msg = "✔" + data.conversationTitle + "成员" + data.senderNick + "在" + data.createTime + "时间报送的数据：\n" + data.content +
                     "\n已成功接收，准备校验";
             log.info(msg);

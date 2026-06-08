@@ -14,28 +14,17 @@
  Date: 29/05/2026 10:58:13
 */
 
-SET NAMES utf8mb4;
-SET FOREIGN_KEY_CHECKS = 0;
 
--- ----------------------------
--- Table structure for 还款报送
--- ----------------------------
-DROP TABLE IF EXISTS `还款报送`;
-CREATE TABLE `还款报送`  (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `消息群名称` char(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `消息发送者姓名` char(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `消息发送时间` char(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `消息内容` char(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `手别码` char(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `欠款人城市` char(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `欠款人姓名` char(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `还款金额` char(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `评分` char(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `ip` char(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `备注` char(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL,
-  PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
-SET FOREIGN_KEY_CHECKS = 1;
+CREATE TABLE IF NOT EXISTS `还款报送` (
+                                    `id` INT AUTO_INCREMENT PRIMARY KEY COMMENT '主键ID',
+                                    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+                                    `消息群名称` VARCHAR(255) COMMENT '消息群名称',
+                                    `消息发送者姓名` VARCHAR(100) COMMENT '消息发送者姓名',
+                                    `消息发送时间` VARCHAR(50) COMMENT '消息发送时间',
+                                    `消息内容` TEXT COMMENT '消息内容',
+                                    `今日回款` VARCHAR(50) COMMENT '今日回款',
+                                    `法院` VARCHAR(100) COMMENT '法院',
+                                    `冻结时间` VARCHAR(20) COMMENT '冻结时间'
+                                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='还款报送记录表'
+
